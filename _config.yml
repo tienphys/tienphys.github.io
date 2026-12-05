@@ -19,7 +19,7 @@ social:
     - https://scholar.google.com/citations?user=d44RQPoAAAAJ
     - https://www.linkedin.com/in/tienphys/
     - https://github.com/tienphys
-    - https://ngdnhtien.github.io/
+    - https://orcid.org/0009-0000-4831-6643
     - https://light-sensor-interaction.github.io/
 
 webmaster_verifications:
@@ -56,6 +56,9 @@ minima:
       icon: file-lines
       style: solid
       url: "https://arxiv.org/search/?query=Nguyen%2C+Tien+D&searchtype=author&abstracts=show&order=-announced_date_first&size=100"
+    - title: ORCID
+      icon: orcid
+      url: "https://orcid.org/0009-0000-4831-6643"
     - title: LinkedIn
       icon: linkedin
       url: "https://www.linkedin.com/in/tienphys/"

@@ -23,7 +23,9 @@ in 2029.
 ## Research
 
 I do experiments on **protected superconducting qubits**, in particular the
-**cos(2φ)** and **0-π** qubits, which I build from hybrid quantum circuit elements.
+**cos(2φ)** and **0-π** qubits, which I build from hybrid quantum circuit elements. I work
+with Jean-Damien Pillet and Landry Bretheau on a new kind of superconducting
+qubit with topological protection built in at the hardware level.
 Protected qubits encode quantum information in a way that is intrinsically
 insensitive to local noise, a hardware route toward fault-tolerant quantum
 computing.
@@ -43,7 +45,8 @@ in the PFIEV engineering program at Ho Chi Minh City University of Technology.
 ## Links
 
 - Publications: [Google Scholar](https://scholar.google.com/citations?user=d44RQPoAAAAJ&hl=en) ·
-  [arXiv](https://arxiv.org/search/?query=Nguyen%2C+Tien+D&searchtype=author&abstracts=show&order=-announced_date_first&size=100)
+  [arXiv](https://arxiv.org/search/?query=Nguyen%2C+Tien+D&searchtype=author&abstracts=show&order=-announced_date_first&size=100) ·
+  [ORCID](https://orcid.org/0009-0000-4831-6643)
 - [CV (PDF)](https://drive.google.com/file/d/141JTs30z5WhyRQ-2KqseVoM1KUEmM_Yq/view?usp=sharing)
 - [LinkedIn](https://www.linkedin.com/in/tienphys/) · [GitHub](https://github.com/tienphys)
 - [Blog](/blog/): notes on quantum optics, error correction and code, plus essays,
