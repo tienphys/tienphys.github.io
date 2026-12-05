@@ -21,13 +21,7 @@ I'm Tien Nguyen (Nguyễn Đình Tiến), a doctoral researcher in the
 
 One open question I pursue: *can we engineer quantum systems, without active
 quantum error correction, in which coherence time and controllability are no
-longer mutually exclusive, and both can be extended arbitrarily?*
-
-A natural step toward an answer is to build protected qubits: circuits whose
-Hamiltonian is designed so that errors such as relaxation and dephasing are
-energetically suppressed. My research focuses on experimental implementations
-of two such qubits, the cos2φ qubit and the 0-π qubit, using hybrid
-quantum circuit elements.
+longer mutually exclusive, and both can be extended arbitrarily?* A natural step toward an answer is to build protected qubits: circuits whose Hamiltonian is designed so that errors such as relaxation and dephasing are energetically suppressed. My research focuses on experimental implementations of two such qubits, the cos2φ qubit and the 0-π qubit, using hybrid quantum circuit elements.
 
 Before that, I worked on the control of transmon qubits and qudits, and on the
 theory of bosonic quantum error correction.
