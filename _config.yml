@@ -31,7 +31,7 @@ social:
 # Paste the code Google Search Console gives you for the "HTML tag" method
 # (only the content="..." value), then push. See README.md.
 webmaster_verifications:
-   google: <meta name="google-site-verification" content="4o3raTQ09zjqD6zK-Fd3GsD0NQPAh_lw6SpQnNi4bVI" />
+  google: "4o3raTQ09zjqD6zK-Fd3GsD0NQPAh_lw6SpQnNi4bVI"
 
 # ---------------------------------------------------------------------------
 # Theme: minima v3 (the version shown on jekyll.github.io/minima), pinned
