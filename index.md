@@ -11,7 +11,6 @@ subtitle: Doctoral researcher · Quantum circuits
 affiliation: >-
   <a href="https://qcmx.fr/">QCMX</a>, Laboratoire de Physique de la Matière Condensée (LPMC),
   École Polytechnique
-# Profile photo: save it as assets/images/profile.jpg (square, ~400 px) and it shows up here.
 photo: /assets/images/profile.jpg
 image: /assets/images/profile.jpg
 ---

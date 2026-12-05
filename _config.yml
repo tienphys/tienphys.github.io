@@ -1,8 +1,3 @@
-# ---------------------------------------------------------------------------
-# Site identity: these strings feed <title>, meta description, Open Graph,
-# JSON-LD and the sitemap. They are what Google reads first, so they carry
-# every spelling of the name people may search for.
-# ---------------------------------------------------------------------------
 title: Tien Nguyen Dinh
 tagline: Quantum physicist · superconducting qubits
 description: >-
@@ -18,7 +13,6 @@ author:
   name: Tien Nguyen Dinh
   url: "https://tienphys.github.io/"
 
-# jekyll-seo-tag: the home page is a Person, not just a website.
 social:
   name: Tien Nguyen Dinh
   links:
@@ -28,15 +22,9 @@ social:
     - https://ngdnhtien.github.io/
     - https://light-sensor-interaction.github.io/
 
-# Paste the code Google Search Console gives you for the "HTML tag" method
-# (only the content="..." value), then push. See README.md.
 webmaster_verifications:
   google: "4o3raTQ09zjqD6zK-Fd3GsD0NQPAh_lw6SpQnNi4bVI"
 
-# ---------------------------------------------------------------------------
-# Theme: minima v3 (the version shown on jekyll.github.io/minima), pinned
-# to a commit so an upstream change can't break the site unexpectedly.
-# ---------------------------------------------------------------------------
 remote_theme: jekyll/minima@4de322363fca5927e6f4012cb94f6dad69ab5e6c
 
 plugins:
@@ -57,7 +45,6 @@ sass:
 minima:
   skin: auto
   date_format: "%b %-d, %Y"
-  # Nav order: About (the home page) first, then Blog.
   nav_pages:
     - index.md
     - blog.md
@@ -85,10 +72,3 @@ defaults:
     values:
       layout: post
       author: Tien Nguyen Dinh
-
-exclude:
-  - README.md
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - .github
