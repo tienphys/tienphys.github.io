@@ -1,6 +1,6 @@
 ---
 layout: about
-title: Tien Nguyen Dinh
+title: tienphys
 nav_title: About
 permalink: /
 description: >-
