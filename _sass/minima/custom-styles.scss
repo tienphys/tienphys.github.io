@@ -1,0 +1,45 @@
+// Small additions on top of minima. Colours come from the active skin.
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.site-nav .nav-item.active { font-weight: 600; }
+
+// About (home) page header: photo + name + role
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-unit;
+  margin-bottom: $spacing-unit;
+
+  .post-title { margin-bottom: 4px; }
+  p { margin: 0; }
+}
+.about-photo {
+  width: 160px;
+  height: 160px;
+  flex: 0 0 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.about-subtitle { font-size: 1.125rem; }
+.about-affiliation { color: $brand-color; }
+.about-recent { margin-top: $spacing-unit * 1.5; }
+
+@media screen and (max-width: $on-palm) {
+  .about-header { flex-direction: column; align-items: flex-start; }
+}
+
+// Blog index
+.section-note { font-size: 0.9rem; font-weight: 400; color: $brand-color; }
+.post-excerpt { margin: 0 0 $spacing-unit * 0.5; color: $brand-color; }
+.post-list > li { margin-bottom: $spacing-unit * 0.6; }
+.post-list h3 { margin: 0 0 2px; }
+.post-list .post-meta { display: block; margin-bottom: 0; }
+
+// Imported posts: Hugo's syntax-highlighted blocks carry their own colours
+.post-content .highlight pre { padding: 12px 14px; border: 0; border-radius: 4px; overflow-x: auto; }
+.post-content img { display: block; margin: 0 auto $spacing-unit * 0.5; }
+.post-content .katex-display { overflow-x: auto; overflow-y: hidden; }

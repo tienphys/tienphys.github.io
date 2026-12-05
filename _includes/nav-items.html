@@ -1,0 +1,9 @@
+<div class="nav-items">
+  {%- for path in include.paths -%}
+  {%- assign hyperpage = site.pages | where: "path", path | first -%}
+  {%- if hyperpage.title %}
+  {%- assign label = hyperpage.nav_title | default: hyperpage.title %}
+  <a class="nav-item{% if page.url == hyperpage.url %} active{% endif %}" href="{{ hyperpage.url | relative_url }}">{{ label | escape }}</a>
+  {%- endif -%}
+  {%- endfor %}
+</div>

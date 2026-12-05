@@ -1,0 +1,37 @@
+---
+layout: post
+title: "My coding cheatsheet"
+date: 2023-11-22
+categories: [non-relativistic]
+tags: ["cheatsheet"]
+description: "Until this day I still Google how to create matplotlib figures with two subplots."
+math: true
+---
+{% raw %}
+<p>I still Google how to create matplotlib figures with two subplots. This ends today!</p>
+<h2 id="python-in-general">Python in general</h2>
+<h3 id="check-directory">Check directory</h3>
+<p>To check for the current working directory</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> os
+</span></span><span style="display:flex;"><span>os<span style="color:#f92672">.</span>getcwd()
+</span></span></code></pre></div><h3 id="import-py-files">Import .py files</h3>
+<p>Switch to a certain directory</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> os
+</span></span><span style="display:flex;"><span>os<span style="color:#f92672">.</span>chdir(<span style="color:#e6db74">'/path/to/that/directory'</span>)
+</span></span></code></pre></div><h3 id="array-and-pkl">Array and .pkl</h3>
+<p>Say I have an $n$-dimensional array and I want to save it as a storable file, in this case <code>.pkl</code></p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> pickle
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> open(<span style="color:#e6db74">'pkl_name.pkl'</span>, <span style="color:#e6db74">'wb'</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>    pickle<span style="color:#f92672">.</span>dump(array_name, f)
+</span></span></code></pre></div><p>To convert a <code>.pkl</code> to an $n$-dimensional array</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy
+</span></span><span style="display:flex;"><span>array_name <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>load(<span style="color:#e6db74">'pkl_name.pkl'</span>, allow_pickle<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><h2 id="qiskit">Qiskit</h2>
+<h3 id="pulse-specifications">Pulse specifications</h3>
+<p>For example, to look at the parameters of a default $\pi$ pulse on <code>qubit = 0</code>.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-python3" data-lang="python3"><span style="display:flex;"><span>qubit <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>x_default <span style="color:#f92672">=</span> backend<span style="color:#f92672">.</span>defaults()<span style="color:#f92672">.</span>instruction_schedule_map<span style="color:#f92672">.</span>get(<span style="color:#e6db74">'x'</span>, qubits <span style="color:#f92672">=</span> [qubit])
+</span></span><span style="display:flex;"><span>x_default_pulse <span style="color:#f92672">=</span> x_default<span style="color:#f92672">.</span>instructions[qubit][<span style="color:#ae81ff">1</span>]<span style="color:#f92672">.</span>pulse
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">f</span><span style="color:#e6db74">"Amplitude = </span><span style="color:#e6db74">{</span>x_default_pulse<span style="color:#f92672">.</span>amp<span style="color:#e6db74">}</span><span style="color:#e6db74">. DRAG coefficient = </span><span style="color:#e6db74">{</span>x_default_pulse<span style="color:#f92672">.</span>beta<span style="color:#e6db74">}</span><span style="color:#e6db74">. Duration = </span><span style="color:#e6db74">{</span>x_default_pulse<span style="color:#f92672">.</span>duration<span style="color:#e6db74">}</span><span style="color:#e6db74">. Sigma = </span><span style="color:#e6db74">{</span>x_default_pulse<span style="color:#f92672">.</span>sigma<span style="color:#e6db74">}</span><span style="color:#e6db74">"</span>)
+</span></span></code></pre></div>
+{% endraw %}

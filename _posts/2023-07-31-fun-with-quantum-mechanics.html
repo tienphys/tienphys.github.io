@@ -1,0 +1,85 @@
+---
+layout: post
+title: "Fun with quantum mechanics"
+date: 2023-07-31
+categories: [non-relativistic]
+tags: ["quant-ph"]
+description: "Note on a QM exercise."
+math: true
+---
+{% raw %}
+<p>Given an operator $\hat{Q}$ such that</p>
+<p>\[\begin{align}
+\hat{Q} = \sum_{k=1}^{d} q_k|q_l\rangle\langle q_k|
+\end{align}\]</p>
+<p>where $q_1 &lt; q_2 &lt; \dots &lt; q_{d-1} &lt; q_d$. What’s the minimum distance between $\rho$ and $|q_d\rangle\langle q_d|$, given that</p>
+<p>\[\begin{align}
+\langle \hat{Q} \rangle = q_d - \epsilon &gt; q_{d-1}.
+\end{align}\]</p>
+<hr/>
+<p>The distance between $\rho$ and $|q_k\rangle\langle q_k|$ is characterized by</p>
+<p>\[\begin{align}
+F = \langle q_k | \rho | q_k \rangle
+\end{align}\]</p>
+<p>Let us now suppose $\rho$ represents a <em>pure state</em>, $\rho = |\phi\rangle\langle\phi|$; in such case,</p>
+<p>\[\begin{align}
+F &amp;= \langle q_d | \phi \rangle \langle \phi | q_d \rangle\newline
+&amp;= \langle \phi | q_d \rangle \langle q_d | \phi \rangle\newline
+&amp;= \dfrac{1}{q_d}\left(\langle \phi |\left(\hat{Q} - \sum_{k=1}^{d-1} q_k |q_k\rangle\langle q_k | \right)|\phi\rangle\right)\newline
+&amp;= \dfrac{1}{q_d}\left(\langle \hat{Q} \rangle_\phi - \sum_{k=1}^{d-1} q_k \langle\phi|q_k \rangle\langle q_d | \phi \rangle \right)\newline
+&amp;= \dfrac{1}{q_d}\left(q_d - \epsilon - \sum_{k=1}^{d-1} q_k |\langle\phi|q_k \rangle|^2\right)\newline
+&amp;= 1 - \dfrac{\epsilon}{q_d} - \sum_{k=1}^{d-1} \dfrac{q_k}{q_d} |\langle\phi|q_k \rangle|^2 \newline
+&amp;\equiv 1 - \dfrac{\epsilon}{q_d} - A
+\end{align}\]</p>
+<p>Now we investigate $A$. The upper bound is</p>
+<p>\[\begin{align}
+\max A &amp;\leq \max \sum_{k=1}^{d-1}\dfrac{q_{d-1}}{q_d} |\langle \phi | q_k\rangle|^2\newline
+&amp;= \dfrac{q_{d-1}}{q_d}\max \sum_{k=1}^{d-1} |\langle \phi | q_k\rangle|^2
+\end{align}\]</p>
+<p>Notice that we always have $|\phi\rangle = \sum_{k=1}^d c_k |q_k\rangle$, the maximum of $\sum_{k=1}^{d-1}|\langle\phi|q_k\rangle|^2=1$ is reached once $|\phi\rangle \equiv |q_i\rangle, \forall i = 1, 2,\dots,d-1$. Hence</p>
+<p>\[\begin{align}
+\max A \leq \dfrac{q_{d-1}}{q_d}
+\end{align}\]</p>
+<p>What about the lower bound?</p>
+<p>\[\begin{align}
+\max A \geq \sum_{k=1}^{d-1} \dfrac{q_k}{q_d}|\langle\tilde{\phi}|q_k\rangle|^2
+\end{align}\]</p>
+<p>where $\tilde{\phi}$ is an arbitrary state that we can construct. The best solution is to construct $\phi$ such that $\phi=q_{d-1}$</p>
+<p>\[\begin{align}
+\max A &amp;\geq \sum_{k=1}^{d-1} \dfrac{q_k}{q_d}|\langle{q_{d-1}}|q_k\rangle|^2\newline
+&amp;= \dfrac{q_{d-1}}{q_d}
+\end{align}\]</p>
+<p>Hence $\max A = {q_{d-1}}/{q_d}$ (pure state $\rho$). Now we consider a more general case. Let us say we have an arbitrary mixed state $\rho=\sum_{j=1}^{N}p_j|\phi_j\rangle\langle\phi_j|$</p>
+<p>The fidelity in this case follows straightforwardly,</p>
+<p>\[\begin{align}
+F &amp;= \langle q_k |\left(\sum_{j=1}^N p_j |\phi_j\rangle\langle\phi_j|\right)|q_k\rangle\newline
+&amp;= \sum_{j=1}^N p_j \langle\phi_j|q_k\rangle\langle q_k |\phi_j\rangle\newline
+&amp;= \dfrac{1}{q_d}\sum_{j=1}^N p_j \langle\phi_j|\left(\hat{Q}-\sum_{k=1}^{d-1}q_k|q_k\rangle\langle q_k|\right)|\phi_j\rangle\newline
+&amp;= \dfrac{1}{q_d}\sum_{j=1}^N p_j \langle\phi_j|\hat{Q}|\phi_j\rangle -\sum_{j=1}^{N}\sum_{k=1}^{d-1}\dfrac{p_j q_k}{q_d}\langle\phi_j|q_k\rangle\langle q_k|\phi_j\rangle\newline
+&amp;= 1 - \dfrac{\epsilon}{q_d} - A
+\end{align}\]</p>
+<p>Let us now consider the lower bound and upper bound of $A$. First, the upper bound</p>
+<p>\[\begin{align}
+\max A &amp;\leq \max \sum_{j=1}^N\sum_{k=1}^{d-1} p_j\dfrac{q_{d-1}}{q_d} |\langle\phi_j|q_k\rangle|^2\newline
+&amp;= \dfrac{q_{d-1}}{q_d}\max \sum_{j=1}^N p_j \sum_{k=1}^{d-1} |\langle\phi_j|q_k\rangle|^2\newline
+&amp;= \dfrac{q_{d-1}}{q_d}
+\end{align}\]</p>
+<p>Similar trick for the lower bound,</p>
+<p>\[\begin{align}
+\max A \geq \sum_{j=1}^N\sum_{k=1}^{d-1} p_j \dfrac{q_k}{q_d} |\langle\tilde{\phi}_j|q_k\rangle|^2
+\end{align}\]</p>
+<p>where $\tilde{\phi}_j$ is an arbitrary state we can construct. The question is, can we construct a state that pushes</p>
+<p>\[\sum_{j=1}^N\sum_{k=1}^{d-1} p_j \dfrac{q_k}{q_d} |\langle\tilde{\phi}_j|q_k\rangle|^2\]</p>
+<p>up as high as possible? Yes, let $\tilde{\phi}_1=q_{d-1}$ and at the same time $p_1=1\ (p_2=p_3=\dots=p_N=0)$, so that</p>
+<p>\[
+\begin{align}
+\max A &amp;\geq \sum_{j=1}^N\sum_{k=1}^{d-1} p_j \dfrac{q_k}{q_d} |\langle\tilde{\phi}_j|q_k\rangle|^2\newline
+&amp;= \dfrac{q_{d-1}}{q_d}
+\end{align}
+\]</p>
+<p>Hence $\max A = {q_{d-1}}/{q_d}$ (an arbitrary mixed state $\rho$).</p>
+<p>In conclusion, the minimum distance between $|q_d\rangle$ and a mixed state $\rho$ can only be as low as</p>
+<p>\[\begin{align}
+F = 1-\dfrac{\epsilon+q_{d-1}}{q_d}
+\end{align}\]</p>
+{% endraw %}

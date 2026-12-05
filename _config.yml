@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------------------
+# Site identity: these strings feed <title>, meta description, Open Graph,
+# JSON-LD and the sitemap. They are what Google reads first, so they carry
+# every spelling of the name people may search for.
+# ---------------------------------------------------------------------------
+title: Tien Nguyen Dinh
+tagline: Quantum physicist · superconducting qubits
+description: >-
+  Tien Nguyen Dinh (Nguyễn Đình Tiến) is a doctoral researcher in quantum
+  physics at QCMX, LPMC, École Polytechnique, working on protected
+  superconducting qubits. Profile, research and blog.
+url: "https://tienphys.github.io"
+baseurl: ""
+lang: en
+locale: en_US
+
+author:
+  name: Tien Nguyen Dinh
+  url: "https://tienphys.github.io/"
+
+# jekyll-seo-tag: the home page is a Person, not just a website.
+social:
+  name: Tien Nguyen Dinh
+  links:
+    - https://scholar.google.com/citations?user=d44RQPoAAAAJ
+    - https://www.linkedin.com/in/tienphys/
+    - https://github.com/tienphys
+    - https://ngdnhtien.github.io/
+    - https://light-sensor-interaction.github.io/
+
+# Paste the code Google Search Console gives you for the "HTML tag" method
+# (only the content="..." value), then push. See README.md.
+# webmaster_verifications:
+#   google: "PASTE-CODE-HERE"
+
+# ---------------------------------------------------------------------------
+# Theme: minima v3 (the version shown on jekyll.github.io/minima), pinned
+# to a commit so an upstream change can't break the site unexpectedly.
+# ---------------------------------------------------------------------------
+remote_theme: jekyll/minima@4de322363fca5927e6f4012cb94f6dad69ab5e6c
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+permalink: /blog/:title/
+
+feed:
+  path: feed.xml
+
+sass:
+  quiet_deps: true
+  silence_deprecations: [import]
+
+minima:
+  skin: auto
+  date_format: "%b %-d, %Y"
+  # Nav order: About (the home page) first, then Blog.
+  nav_pages:
+    - index.md
+    - blog.md
+  social_links:
+    - title: Google Scholar
+      icon: google-scholar
+      url: "https://scholar.google.com/citations?user=d44RQPoAAAAJ&hl=en"
+    - title: arXiv
+      icon: file-lines
+      style: solid
+      url: "https://arxiv.org/search/?query=Nguyen%2C+Tien+D&searchtype=author&abstracts=show&order=-announced_date_first&size=100"
+    - title: LinkedIn
+      icon: linkedin
+      url: "https://www.linkedin.com/in/tienphys/"
+    - title: GitHub
+      icon: github
+      url: "https://github.com/tienphys"
+    - title: Photography
+      icon: camera
+      style: solid
+      url: "https://light-sensor-interaction.github.io/"
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      author: Tien Nguyen Dinh
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

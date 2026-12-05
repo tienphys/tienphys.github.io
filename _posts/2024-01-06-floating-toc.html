@@ -1,0 +1,78 @@
+---
+layout: post
+title: "Adding a floating TOC"
+date: 2024-01-06
+categories: [non-relativistic]
+tags: ["UI", "design"]
+description: "Now you know exactly where you are. Oh wait. You now know nothing how fast you are going!"
+---
+{% raw %}
+<p>I’m using a theme called ‘<a href="https://themes.gohugo.io/themes/ink-free/">Ink-free</a>’. Pretty awesome I would say. I will make it even more awesome by adding a floating Table of Contents (TOC). Look to the right. Do you see it? If you don’t then probably I messed up somewhere. Anyway, here’s the process.</p>
+<h1 id="the-default-one">The default one</h1>
+<p>By default you already have one. But it is a static TOC, which does not make any sense. Look into the <code>/layouts/_default/_markup/single.html</code> folder. Here’s the code I have been using to generate a TOC.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-html" data-lang="html"><span style="display:flex;"><span>{{ if and (gt .WordCount 400 ) (.Site.Params.toc) (ne .Params.toc false) }}
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">aside</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"toc"</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">header</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">h1</span>&gt;Contents&lt;/<span style="color:#f92672">h1</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#f92672">header</span>&gt;
+</span></span><span style="display:flex;"><span>    {{.TableOfContents}}
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">aside</span>&gt;
+</span></span><span style="display:flex;"><span>{{ end }}
+</span></span></code></pre></div><p>For posts that exceed the 400 words limit, a specified <code>true</code> toc field in the front matter will result in a TOC. Now I would like to make this floats. Whatever floats the boat huh?</p>
+<h1 id="the-modified-one">The modified one</h1>
+<p>Alright. Local pertubation only. First I’d like to figure out where I should put my TOC: I think next to the post section, same level as the post title would be perfect. To do this, let us create a grid.</p>
+<p>We’ll have a thing called <code>main-section</code> to wrap all the post (from title to the beginning of footer).</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"main-section"</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"post"</span>&gt;
+</span></span><span style="display:flex;"><span>        ...
+</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#f92672">div</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">div</span>&gt;
+</span></span></code></pre></div><p>and the div that will carry our TOC is a navigation class.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"main-section"</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"post"</span>&gt;
+</span></span><span style="display:flex;"><span>        ...
+</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#f92672">div</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">nav</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"section-nav"</span>&gt;
+</span></span><span style="display:flex;"><span>        {{ if and (gt .WordCount 400 ) (.Site.Params.toc) (ne .Params.toc false) }}
+</span></span><span style="display:flex;"><span>            &lt;<span style="color:#f92672">aside</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">"toc"</span>&gt;
+</span></span><span style="display:flex;"><span>                &lt;<span style="color:#f92672">header</span>&gt;
+</span></span><span style="display:flex;"><span>                &lt;<span style="color:#f92672">h1</span>&gt;Contents&lt;/<span style="color:#f92672">h1</span>&gt;
+</span></span><span style="display:flex;"><span>                &lt;/<span style="color:#f92672">header</span>&gt;
+</span></span><span style="display:flex;"><span>                {{.TableOfContents}}
+</span></span><span style="display:flex;"><span>            &lt;/<span style="color:#f92672">aside</span>&gt;
+</span></span><span style="display:flex;"><span>        {{ end }}
+</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#f92672">div</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">div</span>&gt;
+</span></span></code></pre></div><p>Here’s the CSS that will reposition the TOC.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-CSS" data-lang="CSS"><span style="display:flex;"><span>.<span style="color:#a6e22e">main-section</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">display</span>: <span style="color:#66d9ef">grid</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">grid-template-columns</span>: <span style="color:#ae81ff">100</span><span style="color:#66d9ef">%</span> <span style="color:#ae81ff">15</span><span style="color:#66d9ef">em</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>I sprinkle some more cherry decoration on the sundae</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-CSS" data-lang="CSS"><span style="display:flex;"><span>.<span style="color:#a6e22e">section-nav</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">padding-left</span>: <span style="color:#ae81ff">25</span><span style="color:#66d9ef">px</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">toc</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">line-height</span>: <span style="color:#ae81ff">1.7</span><span style="color:#66d9ef">em</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">border-left</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span> <span style="color:#66d9ef">solid</span> <span style="color:#ae81ff">#efefef</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">padding-left</span>: <span style="color:#ae81ff">25</span><span style="color:#66d9ef">px</span>;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">toc</span> <span style="color:#f92672">a</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">color</span>: <span style="color:#ae81ff">#ccc</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">toc</span> <span style="color:#f92672">a</span>:<span style="color:#a6e22e">hover</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">toc</span> <span style="color:#f92672">a</span>:<span style="color:#a6e22e">focus</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#ae81ff">#666</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Lastly, the floating part. We want the navigation to floats along the <code>main-section</code>. Hence</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:1;-o-tab-size:1;tab-size:1;" tabindex="0"><code class="language-CSS" data-lang="CSS"><span style="display:flex;"><span>.<span style="color:#a6e22e">main-section</span> <span style="color:#f92672">&gt;</span> <span style="color:#f92672">nav</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">sticky</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">4</span><span style="color:#66d9ef">rem</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">align-self</span>: <span style="color:#66d9ef">start</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p><em>to be continued…</em></p>
+{% endraw %}

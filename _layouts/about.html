@@ -1,0 +1,38 @@
+---
+layout: base
+---
+<article class="post about h-card" itemscope itemtype="https://schema.org/Person">
+  <header class="about-header">
+    {%- if page.photo %}
+    <img class="about-photo u-photo" src="{{ page.photo | relative_url }}" alt="Portrait of {{ page.title | escape }}"
+         width="160" height="160" itemprop="image" onerror="this.style.display='none'">
+    {%- endif %}
+    <div>
+      <h1 class="post-title p-name" itemprop="name">{{ page.title | escape }}</h1>
+      {%- if page.subtitle %}<p class="about-subtitle p-job-title" itemprop="jobTitle">{{ page.subtitle }}</p>{% endif %}
+      {%- if page.affiliation %}<p class="about-affiliation p-org">{{ page.affiliation }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="post-content e-content">
+    {{ content }}
+  </div>
+
+  <section class="about-recent">
+    <h2>Recent posts</h2>
+    <ul class="post-list">
+      {%- assign shown = 0 %}
+      {%- for post in site.posts %}
+        {%- assign y = post.date | date: "%Y" | plus: 0 %}
+        {%- if y > 1999 and shown < 3 %}
+      <li>
+        <span class="post-meta">{{ post.date | date: site.minima.date_format }}</span>
+        <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      </li>
+          {%- assign shown = shown | plus: 1 %}
+        {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+  </section>
+</article>

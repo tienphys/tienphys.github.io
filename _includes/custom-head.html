@@ -1,0 +1,86 @@
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/images/favicon-192.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/images/favicon-192.png' | relative_url }}">
+
+{%- if page.url == "/" %}
+{%- comment -%}
+  Structured data for Google: who this site is about, every spelling of the
+  name, and the profiles that belong to the same person. This is what lets
+  Google tie "Tien Nguyen Dinh", "Nguyễn Đình Tiến", "Tien Nguyen", etc. to
+  this page and to the Scholar / LinkedIn / GitHub profiles.
+{%- endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{ site.url }}/",
+  "name": "Tien Nguyen Dinh — Quantum physicist",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "{{ site.url }}/#person",
+    "name": "Tien Nguyen Dinh",
+    "alternateName": [
+      "Nguyễn Đình Tiến",
+      "Nguyen Dinh Tien",
+      "Tien Nguyen",
+      "Tien D. Nguyen",
+      "Tiến Nguyễn",
+      "Terrence Nguyen",
+      "tienphys",
+      "ngdnhtien"
+    ],
+    "givenName": "Tien",
+    "familyName": "Nguyen",
+    "url": "{{ site.url }}/",
+    "image": "{{ '/assets/images/profile.jpg' | absolute_url }}",
+    "jobTitle": "Doctoral researcher in quantum physics",
+    "description": "Experimental physicist working on protected superconducting qubits (cos 2φ and 0-π qubits) built from hybrid quantum circuit elements.",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "QCMX, Laboratoire de Physique de la Matière Condensée (LPMC), École Polytechnique",
+      "url": "https://qcmx.fr/"
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "École Polytechnique",
+      "url": "https://www.polytechnique.edu/"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "VNU University of Science, Hanoi"
+    },
+    "knowsAbout": [
+      "Quantum physics",
+      "Quantum computing",
+      "Superconducting qubits",
+      "Protected qubits",
+      "0-pi qubit",
+      "cos(2φ) qubit",
+      "Transmon qubits and qudits",
+      "Bosonic quantum error correction",
+      "Circuit quantum electrodynamics"
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=d44RQPoAAAAJ",
+      "https://www.linkedin.com/in/tienphys/",
+      "https://github.com/tienphys",
+      "https://ngdnhtien.github.io/",
+      "https://light-sensor-interaction.github.io/",
+      "https://sites.google.com/view/tiennguyendinh/"
+    ]
+  }
+}
+</script>
+{%- endif %}
+
+{%- if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.querySelector('.post-content'), {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '\\[', right: '\\]', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\\(', right: '\\)', display: false}
+  ], throwOnError: false});"></script>
+{%- endif %}
