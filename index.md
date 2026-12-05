@@ -45,7 +45,7 @@ in the PFIEV engineering program at Ho Chi Minh City University of Technology.
 ## Links
 
 - Publications: [Google Scholar](https://scholar.google.com/citations?user=d44RQPoAAAAJ&hl=en) ·
-  [arXiv](https://arxiv.org/search/?query=Nguyen%2C+Tien+D&searchtype=author&abstracts=show&order=-announced_date_first&size=100) ·
+  [arXiv](https://arxiv.org/a/nguyen_d_13.html) ·
   [ORCID](https://orcid.org/0009-0000-4831-6643)
 - [CV (PDF)](https://drive.google.com/file/d/141JTs30z5WhyRQ-2KqseVoM1KUEmM_Yq/view?usp=sharing)
 - [LinkedIn](https://www.linkedin.com/in/tienphys/) · [GitHub](https://github.com/tienphys)
