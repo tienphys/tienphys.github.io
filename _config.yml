@@ -2,8 +2,8 @@ title: tienphys
 tagline: Quantum physicist · superconducting qubits
 description: >-
   Tien Nguyen Dinh (Nguyễn Đình Tiến) is a doctoral researcher in quantum
-  physics at QCMX, LPMC, École Polytechnique, working on protected
-  superconducting qubits. Profile, research and blog.
+  physics at QCMX, École Polytechnique, working on protected superconducting
+  qubits. Profile, research and blog.
 url: "https://tienphys.github.io"
 baseurl: ""
 lang: en
@@ -12,6 +12,10 @@ locale: en_US
 author:
   name: Tien Nguyen Dinh
   url: "https://tienphys.github.io/"
+
+footer:
+  name: Tien Nguyen
+  email: tienphys [at] gmail.com
 
 social:
   name: Tien Nguyen Dinh

@@ -1,0 +1,32 @@
+<link id="fa-stylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css">
+
+<footer class="site-footer h-card">
+  <data class="u-url" value="{{ '/' | relative_url }}"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <ul class="contact-list">
+          <li class="p-name">{{ site.footer.name | default: site.author.name | escape }}</li>
+          {%- if site.footer.email %}
+          <li>{{ site.footer.email | escape }}</li>
+          {%- endif %}
+        </ul>
+      </div>
+      <div class="footer-col footer-credit">
+        <p>
+          © {{ site.time | date: "%Y" }} {{ site.footer.name | default: site.author.name | escape }}.
+          Built with <a href="https://jekyllrb.com/">Jekyll</a> &amp;
+          <a href="https://github.com/jekyll/minima">minima</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="social-links">
+      {%- include social.html -%}
+    </div>
+
+  </div>
+
+</footer>
